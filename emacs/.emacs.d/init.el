@@ -384,6 +384,11 @@
 (setq ghostel-module-auto-install 'download)
 (setq ghostel-tramp-shell-integration t)
 
+(with-eval-after-load 'ghostel
+  ;; Send C-c directly to the subprocess in the default semi-char mode.
+  (customize-set-variable 'ghostel-keymap-exceptions
+                          (remove "C-c" ghostel-keymap-exceptions)))
+
 (add-hook 'ghostel-pre-spawn-hook #'with-editor-export-editor)
 
 (defun ab/ghostel-home ()
@@ -407,7 +412,6 @@
 
 (setq tab-bar-show nil)
 (tab-bar-mode 1)
-(tab-bar-history-mode 1)
 
 ;; Show tabs in the mode line while the tab bar is hidden.
 (defun ab/mode-line-switch-tab (event)
