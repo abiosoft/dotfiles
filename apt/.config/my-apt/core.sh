@@ -11,22 +11,25 @@ set -e
 CORE_PACKAGES=(
     # shell
     bat
-    emacs
     screen
     stow
+    tmux
     tree
+    vim
     zsh
 
     # utils
-    jq
-    yq
-    htop
     btop
     fzf
-    watch
     git
     git-delta
+    htop
+    jq
+    ripgrep
+    silversearcher-ag
     socat
+    watch
+    yq
 
     # internet
     curl

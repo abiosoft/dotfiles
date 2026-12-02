@@ -98,11 +98,7 @@ precmd() {
 
 # gnome builder terminal hack
 color() {
-    if [ -z "$INSIDE_EMACS" ]; then
-        echo "white"
-    else
-        echo "white"
-    fi
+    echo "white"
 }
 
 # Define prompts

@@ -26,17 +26,6 @@ fi
 # personal scripts
 export PATH="$PATH:$HOME/bin"
 
-# emacs ghostel's integration
-if [[ "${${INSIDE_EMACS-}%%,*}" = ghostel ]]; then
-  if [[ -r "$HOME/.local/share/ghostel/etc/shell/ghostel.zsh" ]]; then
-    source "$HOME/.local/share/ghostel/etc/shell/ghostel.zsh"
-  fi
-  if command -v ghostel_cmd >/dev/null 2>&1; then
-    alias emacs='ghostel_cmd find-file'
-    alias find-file='ghostel_cmd find-file'
-  fi
-fi
-
 # aliases
 alias tmux-root='tmux -L root -f ~/.config/tmux/tmux-root.conf'
 alias krun='kubectl run --namespace default --restart=Never -it --rm tmpbox --image'
@@ -49,13 +38,7 @@ alias incus-remote='incus remote switch $(incus remote list -cn -f compact,nohea
 [[ "$OSTYPE" == "darwin"* ]] && alias c='container'
 
 # editor
-if [ -z "$EDITOR" ]; then
-  if (( $+commands[emacs] )); then
-    export EDITOR=emacs
-  else
-    export EDITOR=vim
-  fi
-fi
+export EDITOR=vim
 export VISUAL="$EDITOR"
 
 # GO
