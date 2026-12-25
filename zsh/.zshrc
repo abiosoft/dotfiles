@@ -74,6 +74,13 @@ if uname -a | grep VMAPPLE >/dev/null; then
   export DOCKER_HOST="ssh://colima"
 fi
 
+# package search
+if [ "$(uname)" = "Linux" ]; then
+  pkg-find()  {
+      apt-file search --regexp "/$1\$"
+  }
+fi
+
 # vpns
 # vpn
 alias vpn='sudo openvpn ~/vpns/"$(ls ~/vpns | fzf)"'
